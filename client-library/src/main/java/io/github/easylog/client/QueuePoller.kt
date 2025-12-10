@@ -22,7 +22,7 @@ class QueuePoller {
         fun queryStart(config: EasyLogClientConfig) {
             if (scheduledTask != null && !scheduledTask!!.isCancelled) return
 
-            Log.d(config.logTag, "EasyLog queuePoller initialized")
+            Log.d(LOG_TAG, "EasyLog queuePoller initialized")
 
             val queuePoller = Runnable {
                 if (!EasyLogState.pollEnabled) return@Runnable
@@ -41,7 +41,7 @@ class QueuePoller {
                     }
                     Thread.sleep(1000)
                 } catch (t: Throwable) {
-                    Log.e("TracelyApp", "Error in QueuePoller: ${t.message}", t)
+                    Log.e(LOG_TAG, "Error in QueuePoller: ${t.message}", t)
                     EasyLogState.pollEnabled = false
                 }
             }

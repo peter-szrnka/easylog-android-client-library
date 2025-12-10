@@ -10,7 +10,7 @@ class EasyLogClient(context: Context, private val config: EasyLogClientConfig) {
 
     private val nsdService: NsdService = NsdService(context, config)
     private val wifi = context.applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager
-    //private val lock = wifi.createMulticastLock("mdnsLock")
+    private val lock = wifi.createMulticastLock("mdnsLock")
 
     fun start() {
         EasyLogState.enabled = config.enabled
@@ -19,8 +19,10 @@ class EasyLogClient(context: Context, private val config: EasyLogClientConfig) {
             EasyLogState.serverHost = config.fixAddress
             EasyLogState.serverFound = true
         } else {
-            //lock.setReferenceCounted(true)
-            //lock.acquire()
+            if (config.enableLocking) {
+                lock.setReferenceCounted(true)
+                lock.acquire()
+            }
             nsdService.discoverServer()
         }
     }
@@ -34,7 +36,10 @@ class EasyLogClient(context: Context, private val config: EasyLogClientConfig) {
         if (config.fixAddress != null) {
             return
         }
-        //lock.release()
+
+        if (config.enableLocking) {
+            lock.release()
+        }
         //nsdService.stopDiscover()
 
     }
@@ -44,7 +49,10 @@ class EasyLogClient(context: Context, private val config: EasyLogClientConfig) {
         if (config.fixAddress != null) {
             return
         }
-        //lock.release()
+
+        if (config.enableLocking) {
+            lock.release()
+        }
         nsdService.stopDiscover()
     }
 }

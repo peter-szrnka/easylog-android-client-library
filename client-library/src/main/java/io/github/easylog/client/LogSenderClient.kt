@@ -46,7 +46,7 @@ class LogSenderClient {
 
             client.newCall(req).execute().use { resp ->
                 if (!resp.isSuccessful) {
-                    Log.w(config.logTag, "Failed to send logs: ${resp.code}")
+                    Log.w(LOG_TAG, "Failed to send logs: ${resp.code}")
                 }
             }
         }
