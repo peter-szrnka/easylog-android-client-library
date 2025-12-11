@@ -14,3 +14,13 @@
 .externalNativeBuild
 .cxx
 local.properties
+/code/.idea
+examples/android-app-1/.idea/.name
+examples/android-app-1/.idea/AndroidProjectSystem.xml
+examples/android-app-1/.idea/compiler.xml
+examples/android-app-1/.idea/deploymentTargetSelector.xml
+examples/android-app-1/.idea/gradle.xml
+examples/android-app-1/.idea/migrations.xml
+examples/android-app-1/.idea/misc.xml
+examples/android-app-1/.idea/runConfigurations.xml
+examples/android-app-1/.idea/vcs.xml

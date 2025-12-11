@@ -49,7 +49,7 @@ class EasyLog {
         @JvmStatic
         fun buildLogEntry(logLevel: LogLevel, logTag: String, message: String, metadata: Map<String, String>? = null): LogEntry {
             val logEntry = LogEntry()
-            logEntry.messageId = UUID.randomUUID().toString()
+            logEntry.logEntryId = UUID.randomUUID().toString()
             logEntry.message = message
             logEntry.tag = logTag
             logEntry.logLevel = logLevel

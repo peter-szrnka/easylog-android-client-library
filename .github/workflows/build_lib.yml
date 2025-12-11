@@ -55,6 +55,7 @@ jobs:
 
       - name: Grant execute permission for Gradlew
         if: ${{ steps.check_tag.outputs.tag_exists == 'false' }}
+        working_directory: ./code
         run: chmod +x ./gradlew
 
       - name: Set releaseVersion
@@ -69,6 +70,7 @@ jobs:
 
       - name: Build library (Gradle)
         if: ${{ steps.check_tag.outputs.tag_exists == 'false' }}
+        working_directory: ./code
         run: ./gradlew :client-library:clean :client-library:build
 
       - name: Create and push release tag
@@ -106,13 +108,16 @@ jobs:
           java-version: '17'
 
       - name: Grant execute permission for Gradlew
+        working_directory: ./code
         run: chmod +x ./gradlew
       - name: Build AAR
+        working_directory: ./code
         # if: ${{ needs.release.outputs.tag_exists == 'false' }}
         run: ./gradlew :client-library:assembleRelease
 
       - name: Create or update Release
         id: create_release
+        working_directory: ./code
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ needs.release.outputs.tag_name }}
@@ -145,6 +150,7 @@ jobs:
           fetch-depth: 0
 
       - name: Update developmentVersion
+        working_directory: ./code
         run: |
           sed -i 's/^[[:space:]]*version *= *".*"/version = "${{ github.event.inputs.developmentVersion }}"/' ./client-library/build.gradle.kts
 
