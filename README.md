@@ -1,7 +1,7 @@
 # easylog-android-client-library
 **UNDER DEVELOPMENT!!!**
 
-In order to use **EasyLog**, you have to import this library into your Android app:
+In order to use, you have to import it into your Android app:
 
 > ```
 > implementation("com.github.peter-szrnka:easylog-android-client-library:0.0.2")
