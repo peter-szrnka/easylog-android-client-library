@@ -13,6 +13,9 @@ import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
+import java.util.UUID
+
+private const val MIME_TYPE_JSON = "application/json"
 
 /**
  * @author Peter Szrnka
@@ -29,19 +32,20 @@ class LogSenderClient {
 
         private val client = OkHttpClient()
 
-        fun sendLog(config: EasyLogClientConfig, messages: List<LogEntry>) {
+        fun sendLog(messages: List<LogEntry>) {
             val url = "http://${EasyLogState.serverHost}/api/log"
             val request = SaveLogRequest()
+            request.requestId = UUID.randomUUID().toString()
             request.entries = messages
 
             val json = gson.toJson(request)
-            val body = json.toRequestBody("application/json".toMediaType())
+            val body = json.toRequestBody(MIME_TYPE_JSON.toMediaType())
 
             val req = Request.Builder()
                 .url(url)
                 .post(body)
-                .header("Content-Type", "application/json")
-                .header("Accept", "application/json")
+                .header("Content-Type", MIME_TYPE_JSON)
+                .header("Accept", MIME_TYPE_JSON)
                 .build()
 
             client.newCall(req).execute().use { resp ->

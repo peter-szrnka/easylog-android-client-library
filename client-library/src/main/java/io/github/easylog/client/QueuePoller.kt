@@ -37,7 +37,7 @@ class QueuePoller {
                     }
 
                     if (messages.isNotEmpty()) {
-                        LogSenderClient.sendLog(config, messages)
+                        LogSenderClient.sendLog(messages)
                     }
                     Thread.sleep(1000)
                 } catch (t: Throwable) {
