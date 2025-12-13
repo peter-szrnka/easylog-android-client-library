@@ -2,6 +2,8 @@ package io.github.easylog.client
 
 import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
+import android.os.Handler
+import android.os.Looper
 
 /**
  * @author Peter Szrnka
@@ -26,7 +28,10 @@ class EasyLogResolveListener(
         easyLogClientConfig.logCallback?.log("Log server found at ${EasyLogState.serverHost} with txtRecord: ${EasyLogState.metadata}")
         EasyLogState.pollEnabled = true
         QueuePoller.queryStart(easyLogClientConfig)
-        stopDiscover()
         EasyLogState.serverFound = true
+
+        Handler(Looper.getMainLooper()).postDelayed({
+            stopDiscover()
+        }, 500)
     }
 }

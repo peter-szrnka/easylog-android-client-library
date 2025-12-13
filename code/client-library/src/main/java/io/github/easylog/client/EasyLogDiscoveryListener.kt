@@ -17,11 +17,12 @@ class EasyLogDiscoveryListener(
     }
 
     override fun onServiceFound(service: NsdServiceInfo) {
+        logCallback?.log("Service found")
         nsdManager.resolveService(service, resolveListener)
     }
 
     override fun onServiceLost(service: NsdServiceInfo) {
-        logCallback?.log("service lost: $service")
+        logCallback?.log("Service lost: $service")
     }
 
     override fun onDiscoveryStopped(serviceType: String) {
@@ -30,6 +31,7 @@ class EasyLogDiscoveryListener(
 
     override fun onStartDiscoveryFailed(serviceType: String, errorCode: Int) {
         logCallback?.log("Discovery failed: Error code: $errorCode")
+        //nsdManager.stopServiceDiscovery(this)
     }
 
     override fun onStopDiscoveryFailed(serviceType: String, errorCode: Int) {

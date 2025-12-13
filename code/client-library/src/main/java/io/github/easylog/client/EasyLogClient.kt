@@ -14,6 +14,7 @@ class EasyLogClient(context: Context, private val config: EasyLogClientConfig) {
 
     fun start() {
         EasyLogState.enabled = config.enabled
+        LogQueue.setQueueCapacity(config.queueCapacity)
 
         if (config.fixAddress != null) {
             EasyLogState.serverHost = config.fixAddress
@@ -40,7 +41,7 @@ class EasyLogClient(context: Context, private val config: EasyLogClientConfig) {
         if (config.enableLocking) {
             lock.release()
         }
-        //nsdService.stopDiscover()
+        nsdService.stopDiscover()
 
     }
 
@@ -55,4 +56,8 @@ class EasyLogClient(context: Context, private val config: EasyLogClientConfig) {
         }
         nsdService.stopDiscover()
     }
+}
+
+fun Context.initEasyLog(config: EasyLogClientConfig) {
+    EasyLogClient(this, config).start()
 }

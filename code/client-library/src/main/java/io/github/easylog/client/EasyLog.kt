@@ -36,7 +36,9 @@ class EasyLog {
         @JvmStatic
         fun e(tag: String, message: String, throwable: Throwable?, metadata: Map<String, String>? = null) {
             Log.e(tag, message, throwable)
-            log(LogLevel.ERROR, tag, message, metadata)
+            val metadataWithThrowable: MutableMap<String, String> = metadata.orEmpty().toMutableMap()
+            metadataWithThrowable["throwable"] = throwable?.stackTraceToString() ?: ""
+            log(LogLevel.ERROR, tag, message, metadataWithThrowable)
         }
 
         @JvmStatic

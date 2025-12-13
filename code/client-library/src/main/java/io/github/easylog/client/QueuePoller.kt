@@ -13,7 +13,7 @@ class QueuePoller {
 
     companion object {
 
-        private val executor = Executors.newScheduledThreadPool(10) { r ->
+        private val executor = Executors.newSingleThreadScheduledExecutor { r ->
             Thread(r, "QueuePoller-Thread").apply { isDaemon = false }
         }
 
@@ -39,14 +39,14 @@ class QueuePoller {
                     if (messages.isNotEmpty()) {
                         LogSenderClient.sendLog(messages)
                     }
-                    Thread.sleep(1000)
+                    //Thread.sleep(1000)
                 } catch (t: Throwable) {
                     Log.e(LOG_TAG, "Error in QueuePoller: ${t.message}", t)
                     EasyLogState.pollEnabled = false
                 }
             }
 
-            executor.scheduleWithFixedDelay(queuePoller, 0, 1, TimeUnit.SECONDS)
+            scheduledTask = executor.scheduleWithFixedDelay(queuePoller, 0, 1, TimeUnit.SECONDS)
         }
 
         fun queryStop() {

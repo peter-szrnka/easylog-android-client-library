@@ -7,6 +7,7 @@ import com.google.gson.JsonPrimitive
 import com.google.gson.JsonSerializer
 import io.github.easylog.model.LogEntry
 import io.github.easylog.model.SaveLogRequest
+import okhttp3.Callback
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -51,6 +52,11 @@ class LogSenderClient {
             client.newCall(req).execute().use { resp ->
                 if (!resp.isSuccessful) {
                     Log.w(LOG_TAG, "Failed to send logs: ${resp.code}")
+                    if (resp.code == 404) {
+                        // Discovery needs to be started again
+                        EasyLogState.serverFound = false
+                        EasyLogState.pollEnabled = false
+                    }
                 }
             }
         }
